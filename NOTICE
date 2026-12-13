@@ -1,0 +1,33 @@
+Ofsbench — relatórios de desempenho para a linguagem OFS (Obsidian
+Fault Script)
+Copyright 2026 — projeto Ofsbench. Licença Apache-2.0 (texto em
+LICENSE).
+
+Este produto usa o nome "Ofsbench". "OFS" e "Obsidian Fault Script"
+são marcas do autor do projeto upstream (Samwns/Obsidian-Fault-Script;
+ver o aviso de marcas TRADEMARK.md do repositório upstream, release
+v3.0.13). O Ofsbench é um produto independente que MEDE programas na
+linguagem OFS chamando as ferramentas do compilador que o usuário tem
+instaladas; não é parte do projeto upstream e não usa essas marcas
+como produto.
+
+Conteúdo de terceiros incluído neste repositório:
+
+1. pasta programas/ — 12 programas .ofs de console copiados sem
+   alteração dos exemplos de referência do upstream v3.0.13
+   (https://github.com/Samwns/Obsidian-Fault-Script), sob Apache
+   License 2.0: hello, factorial, fizzbuzz, math_ops, string_ops,
+   collections, recursion, small_ints, type_cast, variables,
+   while_loop e structs. Texto da licença: LICENSE (o mesmo texto do
+   upstream).
+
+2. pasta exemplo/ — dados de comparação gerados por esta ferramenta
+   (JSON e HTML) a partir das versões 3.0.11 e 3.0.13 do compilador
+   oficial, com identificador genérico de máquina (sem hostname, sem
+   nome de usuário).
+
+3. Nenhum código da biblioteca padrão (stdlib) do OFS foi copiado.
+
+O Ofsbench não envia dados do usuário para serviços externos: todas
+as medições rodam localmente e os relatórios são gravados na pasta
+do usuário. Os testes não fazem chamadas de rede.

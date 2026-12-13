@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ofsbench — ofs 3.0.11 vs ofs 3.0.13</title>
+<style>
+:root{--fundo:#10141b;--painel:#171d26;--borda:#2a3444;--texto:#e8ecf3;--suave:#a8b3c4;--acento-foco:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+main{max-width:1000px;margin:0 auto;padding:1.5rem 1.25rem}
+h1{font-size:1.5rem}h2{font-size:1.15rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:.45rem .6rem;border-bottom:1px solid var(--borda);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--painel)}
+tbody tr:hover{background:var(--painel)}
+caption{caption-side:bottom;color:var(--suave);font-size:.85rem;text-align:left;padding-top:.5rem}
+.nulo{color:var(--suave)}
+p.suave{color:var(--suave);font-size:.9rem}
+svg{background:var(--painel);border:1px solid var(--borda);border-radius:8px;padding:.5rem;margin:.5rem 0 1.5rem}
+.delta-neg{color:#7ce0b3}.delta-pos{color:#ff9d9d}
+a{color:var(--acento-foco)}
+</style>
+</head>
+<body>
+<main>
+<h1>Ofsbench — comparação</h1>
+<p class="suave">ofs 3.0.11 vs ofs 3.0.13 · métrica: executar ·
+5 execuções por programa (1 descartada) ·
+máquina generico-linux-x64-2cpus</p>
+<h2>Mediana por programa</h2>
+<svg viewBox="0 0 900 616" width="100%" role="img" aria-label="Gráfico de barras: mediana de cada programa" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <rect x="140" y="4" width="10" height="10" fill="#60a5fa"/>
+    <text x="156" y="13" font-size="12" fill="#e8ecf3">ofs 3.0.11</text>
+    <rect x="360" y="4" width="10" height="10" fill="#ffb86c"/>
+    <text x="376" y="13" font-size="12" fill="#e8ecf3">ofs 3.0.13</text>
+  </g>
+  <text x="130" y="54.0" font-size="12" text-anchor="end" fill="#a8b3c4">collections.ofs</text>
+  <text x="130" y="102.0" font-size="12" text-anchor="end" fill="#a8b3c4">factorial.ofs</text>
+  <text x="130" y="150.0" font-size="12" text-anchor="end" fill="#a8b3c4">fizzbuzz.ofs</text>
+  <text x="130" y="198.0" font-size="12" text-anchor="end" fill="#a8b3c4">hello.ofs</text>
+  <text x="130" y="246.0" font-size="12" text-anchor="end" fill="#a8b3c4">math_ops.ofs</text>
+  <text x="130" y="294.0" font-size="12" text-anchor="end" fill="#a8b3c4">recursion.ofs</text>
+  <text x="130" y="342.0" font-size="12" text-anchor="end" fill="#a8b3c4">small_ints.ofs</text>
+  <text x="130" y="390.0" font-size="12" text-anchor="end" fill="#a8b3c4">string_ops.ofs</text>
+  <text x="130" y="438.0" font-size="12" text-anchor="end" fill="#a8b3c4">structs.ofs</text>
+  <text x="130" y="486.0" font-size="12" text-anchor="end" fill="#a8b3c4">type_cast.ofs</text>
+  <text x="130" y="534.0" font-size="12" text-anchor="end" fill="#a8b3c4">variables.ofs</text>
+  <text x="130" y="582.0" font-size="12" text-anchor="end" fill="#a8b3c4">while_loop.ofs</text>
+  <rect x="140" y="36" width="565.4" height="16" rx="2" fill="#60a5fa"/><text x="713.4" y="48.0" font-size="11" fill="#e8ecf3">55,7 ms</text>
+  <rect x="140" y="54" width="592.0" height="16" rx="2" fill="#ffb86c"/><text x="740.0" y="66.0" font-size="11" fill="#e8ecf3">58,3 ms</text>
+  <rect x="140" y="84" width="570.2" height="16" rx="2" fill="#60a5fa"/><text x="718.2" y="96.0" font-size="11" fill="#e8ecf3">56,2 ms</text>
+  <rect x="140" y="102" width="585.9" height="16" rx="2" fill="#ffb86c"/><text x="733.9" y="114.0" font-size="11" fill="#e8ecf3">57,7 ms</text>
+  <rect x="140" y="132" width="626.9" height="16" rx="2" fill="#60a5fa"/><text x="774.9" y="144.0" font-size="11" fill="#e8ecf3">61,8 ms</text>
+  <rect x="140" y="150" width="587.7" height="16" rx="2" fill="#ffb86c"/><text x="735.7" y="162.0" font-size="11" fill="#e8ecf3">57,9 ms</text>
+  <rect x="140" y="180" width="627.0" height="16" rx="2" fill="#60a5fa"/><text x="775.0" y="192.0" font-size="11" fill="#e8ecf3">61,8 ms</text>
+  <rect x="140" y="198" width="597.1" height="16" rx="2" fill="#ffb86c"/><text x="745.1" y="210.0" font-size="11" fill="#e8ecf3">58,8 ms</text>
+  <rect x="140" y="228" width="592.4" height="16" rx="2" fill="#60a5fa"/><text x="740.4" y="240.0" font-size="11" fill="#e8ecf3">58,4 ms</text>
+  <rect x="140" y="246" width="590.4" height="16" rx="2" fill="#ffb86c"/><text x="738.4" y="258.0" font-size="11" fill="#e8ecf3">58,2 ms</text>
+  <rect x="140" y="276" width="630.6" height="16" rx="2" fill="#60a5fa"/><text x="778.6" y="288.0" font-size="11" fill="#e8ecf3">62,1 ms</text>
+  <rect x="140" y="294" width="592.5" height="16" rx="2" fill="#ffb86c"/><text x="740.5" y="306.0" font-size="11" fill="#e8ecf3">58,4 ms</text>
+  <rect x="140" y="324" width="670.0" height="16" rx="2" fill="#60a5fa"/><text x="818.0" y="336.0" font-size="11" fill="#e8ecf3">66 ms</text>
+  <rect x="140" y="342" width="584.8" height="16" rx="2" fill="#ffb86c"/><text x="732.8" y="354.0" font-size="11" fill="#e8ecf3">57,6 ms</text>
+  <rect x="140" y="372" width="636.8" height="16" rx="2" fill="#60a5fa"/><text x="784.8" y="384.0" font-size="11" fill="#e8ecf3">62,7 ms</text>
+  <rect x="140" y="390" width="583.1" height="16" rx="2" fill="#ffb86c"/><text x="731.1" y="402.0" font-size="11" fill="#e8ecf3">57,4 ms</text>
+  <rect x="140" y="420" width="622.2" height="16" rx="2" fill="#60a5fa"/><text x="770.2" y="432.0" font-size="11" fill="#e8ecf3">61,3 ms</text>
+  <rect x="140" y="438" width="578.3" height="16" rx="2" fill="#ffb86c"/><text x="726.3" y="450.0" font-size="11" fill="#e8ecf3">57 ms</text>
+  <rect x="140" y="468" width="630.6" height="16" rx="2" fill="#60a5fa"/><text x="778.6" y="480.0" font-size="11" fill="#e8ecf3">62,1 ms</text>
+  <rect x="140" y="486" width="591.6" height="16" rx="2" fill="#ffb86c"/><text x="739.6" y="498.0" font-size="11" fill="#e8ecf3">58,3 ms</text>
+  <rect x="140" y="516" width="591.1" height="16" rx="2" fill="#60a5fa"/><text x="739.1" y="528.0" font-size="11" fill="#e8ecf3">58,2 ms</text>
+  <rect x="140" y="534" width="614.2" height="16" rx="2" fill="#ffb86c"/><text x="762.2" y="546.0" font-size="11" fill="#e8ecf3">60,5 ms</text>
+  <rect x="140" y="564" width="586.6" height="16" rx="2" fill="#60a5fa"/><text x="734.6" y="576.0" font-size="11" fill="#e8ecf3">57,8 ms</text>
+  <rect x="140" y="582" width="619.6" height="16" rx="2" fill="#ffb86c"/><text x="767.6" y="594.0" font-size="11" fill="#e8ecf3">61 ms</text>
+</svg>
+<h2>Tabela completa</h2>
+<table>
+<thead><tr><th>programa</th><th>ofs 3.0.11</th><th>ofs 3.0.13</th><th>variação B vs A</th></tr></thead>
+<tbody>
+<tr><td>collections.ofs</td><td>55,7 ms</td><td>58,3 ms</td><td><span class="delta-pos">+4,7%</span></td></tr>
+<tr><td>factorial.ofs</td><td>56,2 ms</td><td>57,7 ms</td><td><span class="delta-pos">+2,7%</span></td></tr>
+<tr><td>fizzbuzz.ofs</td><td>61,8 ms</td><td>57,9 ms</td><td><span class="delta-neg">-6,2%</span></td></tr>
+<tr><td>hello.ofs</td><td>61,8 ms</td><td>58,8 ms</td><td><span class="delta-neg">-4,8%</span></td></tr>
+<tr><td>math_ops.ofs</td><td>58,4 ms</td><td>58,2 ms</td><td><span class="delta-neg">-0,3%</span></td></tr>
+<tr><td>recursion.ofs</td><td>62,1 ms</td><td>58,4 ms</td><td><span class="delta-neg">-6%</span></td></tr>
+<tr><td>small_ints.ofs</td><td>66 ms</td><td>57,6 ms</td><td><span class="delta-neg">-12,7%</span></td></tr>
+<tr><td>string_ops.ofs</td><td>62,7 ms</td><td>57,4 ms</td><td><span class="delta-neg">-8,4%</span></td></tr>
+<tr><td>structs.ofs</td><td>61,3 ms</td><td>57 ms</td><td><span class="delta-neg">-7%</span></td></tr>
+<tr><td>type_cast.ofs</td><td>62,1 ms</td><td>58,3 ms</td><td><span class="delta-neg">-6,2%</span></td></tr>
+<tr><td>variables.ofs</td><td>58,2 ms</td><td>60,5 ms</td><td><span class="delta-pos">+3,9%</span></td></tr>
+<tr><td>while_loop.ofs</td><td>57,8 ms</td><td>61 ms</td><td><span class="delta-pos">+5,6%</span></td></tr>
+</tbody>
+<caption>Mediana em milissegundos; variação percentual de A para B
+(negativo = B mais rápido). Tempo total do processo, launcher incluso.</caption>
+</table>
+<p class="suave">Ofsbench — gerado localmente, sem chamadas de rede. Os tempos
+dependem da máquina; compare medições da mesma máquina.</p>
+</main>
+</body>
+</html>
