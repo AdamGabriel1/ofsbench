@@ -127,7 +127,13 @@ function medirUmaVez(ofs, comando, arquivo, extra, saidaBuild) {
     input: "", // entrada padrão fechada (programas que leem, recebem EOF)
   });
   const durMs = Number(process.hrtime.bigint() - t0) / 1e6;
-  return { durMs, codigo: r.status };
+  // r.error: o processo nem iniciou (status é null); ENOENT = binário não achado
+  const erro = r.error
+    ? r.error.code === "ENOENT"
+      ? `ofs não encontrado (${ofs}): confira --ofs, OFSBENCH_OFS, LAPIDA_OFS ou o PATH`
+      : `ofs não iniciou (${r.error.code || r.error.message})`
+    : null;
+  return { durMs, codigo: r.status, erro };
 }
 
 /** Uma métrica completa: runs execuções, descarta a primeira,
@@ -139,12 +145,12 @@ async function medirMetrica(ofs, comando, arquivo, runs, extra, preparar) {
   let ultimoErro = "";
   for (let i = 0; i < runs; i++) {
     const saida = preparar ? preparar(i) : null; // ex.: caminho do build
-    const { durMs, codigo } = medirUmaVez(ofs, comando, arquivo, extra, saida);
+    const { durMs, codigo, erro } = medirUmaVez(ofs, comando, arquivo, extra, saida);
     if (codigo === 0) {
       amostras.push(durMs);
     } else {
       falhou++;
-      ultimoErro = `código ${codigo}`;
+      ultimoErro = erro || `código ${codigo}`;
     }
     if (saida) {
       try {
