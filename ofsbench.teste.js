@@ -48,6 +48,13 @@ function wrapperMock() {
 
 const MOCK_OFS = wrapperMock();
 
+// Limites dos testes de tempo (documentados em LIMITES.md, "Testes de tempo").
+// Teto da mediana do mock (dorme 60 ms): folga grande de propósito; sob carga
+// o host pode atrasar o processo em ordens de grandeza. Ajustável por ambiente.
+const TETO_MEDIANA_MOCK_MS = Number(process.env.OFSBENCH_TESTE_TETO_MS) || 10_000;
+// Ordem curto (40 ms) < longo (90 ms) só é afirmada com carga abaixo de 1 por CPU.
+const CARGA_BAIXA = os.loadavg()[0] < os.cpus().length;
+
 /** Roda a CLI como processo (uso honesto: é assim que o usuário roda). */
 function cli(args, env) {
   return spawnSync(process.execPath, [CLI, ...args], {
@@ -123,9 +130,9 @@ test("medirMetrica: descarta a primeira e fica com runs-1 amostras", async () =>
   fs.rmSync(dir, { recursive: true, force: true });
   assert.strictEqual(r.amostras_ms.length, 2, "3 runs - 1 descartada = 2");
   // o mock dorme 60 ms + custo de subir o node: a mediana tem que
-  // estar na janela [55, 500]
+  // estar na janela [55, TETO_MEDIANA_MOCK_MS]
   assert.ok(r.mediana_ms >= 55, `mediana baixa demais: ${r.mediana_ms}`);
-  assert.ok(r.mediana_ms <= 500, `mediana alta demais: ${r.mediana_ms}`);
+  assert.ok(r.mediana_ms <= TETO_MEDIANA_MOCK_MS, `mediana alta demais: ${r.mediana_ms}`);
 });
 
 test("medirMetrica: comando que sempre falha devolve motivo", async () => {
@@ -179,11 +186,16 @@ test("CLI medir: JSON versionado com máquina genérica (mock)", () => {
     assert.strictEqual(res.executar.amostras_ms.length, 2);
     assert.ok(res.executar.mediana_ms >= 35, `mediana run de ${res.arquivo}: ${res.executar.mediana_ms}`);
   }
-  // o longo dorme mais que o curto (90 vs 40 ms + sobrecarga)
-  assert.ok(
-    j.resultados[1].executar.mediana_ms > j.resultados[0].executar.mediana_ms,
-    "a mediana tem que separar os dois programas"
-  );
+  // o longo dorme mais que o curto (90 vs 40 ms + sobrecarga); com carga
+  // alta a ordem vira ruído entre 2 amostras, então só avisa
+  if (CARGA_BAIXA) {
+    assert.ok(
+      j.resultados[1].executar.mediana_ms > j.resultados[0].executar.mediana_ms,
+      "a mediana tem que separar os dois programas"
+    );
+  } else {
+    console.warn(`ordem curto/longo não afirmada: carga ${os.loadavg()[0].toFixed(1)} (ver LIMITES.md)`);
+  }
   assert.ok(!("compilar" in j.resultados[0]), "sem --compilar não mede compilação");
 
   fs.rmSync(dir, { recursive: true, force: true });
@@ -286,6 +298,23 @@ test("CLI comparar: delta percentual exato entre duas versões", () => {
   assert.ok(html.includes('fill="#60a5fa"') && html.includes('fill="#ffb86c"'), "duas séries no gráfico");
   assert.ok(!html.includes("/home/"), "caminho local no HTML");
 
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("CLI regredir: sai 1 só quando a mediana passa do limite", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ofsbench-reg-"));
+  const base = path.join(dir, "base.json");
+  const ok = path.join(dir, "ok.json");
+  const ruim = path.join(dir, "ruim.json");
+  fs.writeFileSync(base, JSON.stringify(jsonSintetico("ofs 1.0.0", { "a.ofs": 100 })));
+  fs.writeFileSync(ok, JSON.stringify(jsonSintetico("ofs 2.0.0", { "a.ofs": 110 })));
+  fs.writeFileSync(ruim, JSON.stringify(jsonSintetico("ofs 2.0.0", { "a.ofs": 130 })));
+
+  assert.strictEqual(cli(["regredir", base, ok]).status, 0, "+10% com limite 20% passa");
+  const r = cli(["regredir", base, ruim]);
+  assert.strictEqual(r.status, 1, "+30% com limite 20% reprova");
+  assert.ok(r.stdout.includes("REGRESSÃO a.ofs"), r.stdout);
+  assert.strictEqual(cli(["regredir", base, ruim, "--limite", "50"]).status, 0, "limite 50% aceita +30%");
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

@@ -469,6 +469,44 @@ ${linhas.join("\n")}
   return html;
 }
 
+/** Regressão simples: sai com código 1 se alguma mediana de B passou do
+ *  limite percentual em relação a A. Não é teste estatístico. */
+function cmdRegredir(flags) {
+  const a = flags._[1];
+  const b = flags._[2];
+  if (!a || !b) {
+    throw new Error("uso: regredir base.json atual.json [--limite PCT] [--metrica executar|analisar|compilar]");
+  }
+  const limite = flags.limite === undefined ? 20 : Number(flags.limite);
+  if (!Number.isFinite(limite) || limite < 0) {
+    throw new Error("--limite tem que ser um percentual >= 0 (padrão 20)");
+  }
+  const metrica = flags.metrica || "executar";
+  const ja = lerJson(a);
+  const jb = lerJson(b);
+  const porArquivo = new Map(jb.resultados.map((r) => [r.arquivo, r]));
+  const problemas = [];
+  for (const ra of ja.resultados) {
+    const va = ra[metrica] ? ra[metrica].mediana_ms : undefined;
+    const rb = porArquivo.get(ra.arquivo);
+    const vb = rb && rb[metrica] ? rb[metrica].mediana_ms : undefined;
+    if (va === undefined || vb === undefined || !(va > 0)) {
+      problemas.push(`${ra.arquivo}: sem medida em um dos lados (não dá para afirmar regressão)`);
+      continue;
+    }
+    const delta = ((vb - va) / va) * 100;
+    if (delta > limite) {
+      problemas.push(`${ra.arquivo}: ${fmt(va)} -> ${fmt(vb)} (${fmtDelta(delta)}, limite +${limite}%)`);
+    }
+  }
+  process.stdout.write(
+    `regressão ${metrica}: ${ja.ofs.versao} -> ${jb.ofs.versao}, ${ja.resultados.length} programas, limite +${limite}%\n`
+  );
+  for (const p of problemas) process.stdout.write(`  REGRESSÃO ${p}\n`);
+  if (problemas.length) process.exitCode = 1;
+  else process.stdout.write("  ok: nenhuma mediana acima do limite\n");
+}
+
 function gravarOuMostrar(saida, conteudo) {
   if (saida) {
     fs.writeFileSync(saida, conteudo);
@@ -489,6 +527,8 @@ uso:
                                   [--metrica analisar|executar|compilar]
   node ofsbench.js comparar A.json B.json [--saida rel.html]
                                   [--metrica analisar|executar|compilar]
+  node ofsbench.js regredir base.json atual.json [--limite 20]
+                                  [--metrica analisar|executar|compilar]
 
 padrões: --runs 5 · --ofs em OFSBENCH_OFS, LAPIDA_OFS ou PATH ·
 métrica padrão: executar`;
@@ -503,6 +543,8 @@ function main() {
       cmdRelatorio(flags);
     } else if (cmd === "comparar") {
       cmdComparar(flags);
+    } else if (cmd === "regredir") {
+      cmdRegredir(flags);
     } else {
       process.stdout.write(USO + "\n");
       process.exitCode = cmd ? 1 : 0;
